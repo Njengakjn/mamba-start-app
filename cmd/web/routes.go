@@ -7,9 +7,6 @@ import (
 )
 
 func (a *application) routes() *chi.Mux {
-	// middleware must come before any routes
-	a.mamba.Routes.Use(a.middleware.CheckRemember)
-
 	// add routes here
 	a.mamba.Routes.Get("/", a.handlers.Home)
 
