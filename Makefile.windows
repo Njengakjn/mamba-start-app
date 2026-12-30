@@ -1,15 +1,15 @@
-BINARY_NAME=celeritasApp.exe
+BINARY_NAME=webapp.exe
 
 ## build: builds all binaries
 build:
     @go mod vendor
     @go build -o tmp/${BINARY_NAME} .
-	@echo Celeritas built!
+	@echo Webapp built!
 
 run:
-	@echo Staring Celeritas...
+	@echo Staring Webapp...
     @start /min cmd /c tmp\${BINARY_NAME} &
-	@echo Celeritas started!
+	@echo Webapp started!
 
 clean:
 	@echo Cleaning...
@@ -23,10 +23,10 @@ test:
 	@echo Done!
 
 start: run
-	
+
 stop:
 	@echo "Starting the front end..."
 	@taskkill /IM ${BINARY_NAME} /F
-	@echo Stopped Celeritas
+	@echo Stopped Webapp
 
 restart: stop start
